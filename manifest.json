@@ -1,0 +1,72 @@
+{
+  "slug": "posts",
+  "name": "Artikel & Blog (Posts)",
+  "description": "Sistem manajemen konten dan blog publik multi-tenant dengan editor visual terpadu",
+  "version": "1.1.0",
+  "icon": "FileText",
+  "route": "/posts",
+  "isCore": false,
+  "isAddon": true,
+  "order": 3,
+  "extraRoutes": [
+    "src/routes/(marketing)/blog"
+  ],
+  "serviceNames": [
+    "post.service.ts"
+  ],
+  "componentDirs": [
+    "posts",
+    "editor"
+  ],
+  "migrationScripts": [
+    "scripts/migrate-posts.ts"
+  ],
+  "repoSlug": "sveltekitpluginpostscms",
+  "features": [
+    "**Manajemen Artikel & Publikasi Multi-Tenant**: Kelola artikel dengan status *draft*, terbit, terjadwal, arsip, serta penghapusan aman (*soft delete*).",
+    "**Editor Visual Rich Text WYSIWYG**: Dilengkapi `RichTextEditor` & `DocumentStudio` untuk menulis terstruktur lengkap tabel, gambar, embed YouTube, ekspor dokumen, dan bantuan AI.",
+    "**Portal Blog Publik (`/blog` & `/blog/[slug]`)**: Halaman arsip dan detail artikel siap pakai lengkap penghitung tayangan serta navigasi kategori.",
+    "**Pengelolaan Kategori & Tag Artikel**: Pengelompokan konten terstruktur dan terisolasi penuh untuk setiap tenant.",
+    "**Moderasi Komentar Bertingkat**: Kontrol interaksi pembaca dengan status moderasi `approved`, `pending`, `spam`, dan `trash`.",
+    "**Optimasi SEO per Artikel**: Pengaturan `meta_title`, `meta_description`, `meta_keywords`, slug URL kustom, dan *featured image*."
+  ],
+  "createdAt": "2026-12-13T10:48:11.056Z",
+  "totalFiles": 35,
+  "files": [
+    "src/routes/(app)/posts/+page.server.ts",
+    "src/routes/(app)/posts/+page.svelte",
+    "src/routes/(app)/posts/categories/+page.server.ts",
+    "src/routes/(app)/posts/categories/+page.svelte",
+    "src/routes/(app)/posts/comments/+page.server.ts",
+    "src/routes/(app)/posts/comments/+page.svelte",
+    "src/routes/(app)/posts/create/+page.server.ts",
+    "src/routes/(app)/posts/create/+page.svelte",
+    "src/routes/(app)/posts/[id]/edit/+page.server.ts",
+    "src/routes/(app)/posts/[id]/edit/+page.svelte",
+    "src/routes/(marketing)/blog/+page.server.ts",
+    "src/routes/(marketing)/blog/+page.svelte",
+    "src/routes/(marketing)/blog/[slug]/+page.server.ts",
+    "src/routes/(marketing)/blog/[slug]/+page.svelte",
+    "src/lib/components/editor/DocumentStudio.svelte",
+    "src/lib/components/editor/editor.css",
+    "src/lib/components/editor/EditorDocumentToolbar.svelte",
+    "src/lib/components/editor/EditorImageFloatingBar.svelte",
+    "src/lib/components/editor/EditorStandardToolbar.svelte",
+    "src/lib/components/editor/index.ts",
+    "src/lib/components/editor/modals/EditorAiModal.svelte",
+    "src/lib/components/editor/modals/EditorExportModal.svelte",
+    "src/lib/components/editor/modals/EditorImageModal.svelte",
+    "src/lib/components/editor/modals/EditorInsertHtmlModal.svelte",
+    "src/lib/components/editor/modals/EditorLinkModal.svelte",
+    "src/lib/components/editor/modals/EditorPageSetupModal.svelte",
+    "src/lib/components/editor/modals/EditorShortcutsModal.svelte",
+    "src/lib/components/editor/modals/EditorSignatureModal.svelte",
+    "src/lib/components/editor/modals/EditorTableModal.svelte",
+    "src/lib/components/editor/modals/EditorYoutubeModal.svelte",
+    "src/lib/components/editor/README.md",
+    "src/lib/components/editor/RichTextEditor.svelte",
+    "src/lib/components/editor/types.ts",
+    "src/lib/server/services/post.service.ts",
+    "scripts/migrate-posts.ts"
+  ]
+}

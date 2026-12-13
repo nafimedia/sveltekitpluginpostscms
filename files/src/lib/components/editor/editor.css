@@ -1,0 +1,643 @@
+/* Format Painter Cursor */
+.tiptap-format-painter-active,
+.tiptap-format-painter-active *,
+.tiptap-format-painter-active .ProseMirror,
+.tiptap-format-painter-active .ProseMirror * {
+	cursor: copy !important;
+}
+/* Multi-page A4 Desk Gap & Page Break Styling */
+.tiptap-page-break-widget {
+	display: block !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	user-select: none !important;
+	-webkit-user-select: none !important;
+}
+
+.tiptap-desk-gap {
+	margin-left: calc(-2.5rem - 1px) !important;
+	margin-right: calc(-2.5rem - 1px) !important;
+	width: calc(100% + 5rem + 2px) !important;
+}
+@media (min-width: 640px) {
+	.tiptap-desk-gap {
+		margin-left: calc(-3.5rem - 1px) !important;
+		margin-right: calc(-3.5rem - 1px) !important;
+		width: calc(100% + 7rem + 2px) !important;
+	}
+}
+
+@media print {
+	.tiptap-page-break-widget {
+		break-before: page !important;
+		page-break-before: always !important;
+		height: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	.tiptap-desk-gap {
+		display: none !important;
+	}
+}
+
+/* 2-Column Academic Mode */
+.tiptap.columns-2 {
+	column-count: 2 !important;
+	column-gap: 2.25rem !important;
+	column-rule: 1px dashed rgba(203, 213, 225, 0.7) !important;
+}
+.dark .tiptap.columns-2 {
+	column-rule-color: rgba(51, 65, 85, 0.7) !important;
+}
+.tiptap.columns-2 h1,
+.tiptap.columns-2 .tiptap-page-break-widget,
+.tiptap.columns-2 .toc-container,
+.tiptap.columns-2 .table-container,
+.tiptap.columns-2 .footnotes-container,
+.tiptap.columns-2 .academic-chart-card {
+	column-span: all !important;
+	break-inside: avoid !important;
+}
+.tiptap.columns-2 p,
+.tiptap.columns-2 blockquote,
+.tiptap.columns-2 ul,
+.tiptap.columns-2 ol {
+	break-inside: avoid !important;
+}
+
+/* Academic Vector Chart Card */
+.tiptap .academic-chart-card {
+	margin-top: 1.5rem !important;
+	margin-bottom: 1.5rem !important;
+	padding: 1.25rem !important;
+	border-radius: 1rem !important;
+	border: 1px solid rgba(226, 232, 240, 0.9) !important;
+	background-color: #ffffff !important;
+	box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+	user-select: none !important;
+	cursor: default !important;
+	break-inside: avoid !important;
+}
+.dark .tiptap .academic-chart-card {
+	border-color: rgba(30, 41, 59, 0.9) !important;
+	background-color: #0f172a !important;
+}
+
+/* Table of Contents Styling */
+.tiptap .toc-container {
+	margin-top: 1.5rem !important;
+	margin-bottom: 1.5rem !important;
+	padding: 1.25rem !important;
+	border-radius: 0.75rem !important;
+	background-color: rgba(248, 250, 252, 0.8) !important;
+	border: 1px solid rgba(226, 232, 240, 0.9) !important;
+}
+.dark .tiptap .toc-container {
+	background-color: rgba(15, 23, 42, 0.6) !important;
+	border-color: rgba(30, 41, 59, 0.9) !important;
+}
+.tiptap .toc-dot-leader {
+	border-bottom: 1px dotted #94a3b8 !important;
+}
+.dark .tiptap .toc-dot-leader {
+	border-bottom-color: #64748b !important;
+}
+
+/* Footnotes Section Styling */
+.tiptap .footnotes-container {
+	margin-top: 2rem !important;
+	padding-top: 1rem !important;
+	border-top: 1px solid rgba(226, 232, 240, 0.9) !important;
+	font-size: 0.75rem !important;
+	line-height: 1.5 !important;
+	color: #64748b !important;
+}
+.dark .tiptap .footnotes-container {
+	border-top-color: rgba(30, 41, 59, 0.9) !important;
+	color: #94a3b8 !important;
+}
+.tiptap .footnote-ref {
+	font-family: ui-monospace, monospace !important;
+	font-weight: 700 !important;
+	font-size: 0.75em !important;
+	color: #4f46e5 !important;
+	text-decoration: none !important;
+	padding: 0 0.15rem !important;
+}
+.dark .tiptap .footnote-ref {
+	color: #818cf8 !important;
+}
+
+/* Tiptap Core Canvas */
+.tiptap {
+	outline: none !important;
+	min-height: 380px !important;
+	cursor: text;
+	color: #334155;
+}
+.dark .tiptap {
+	color: #cbd5e1;
+}
+
+.tiptap.ProseMirror {
+	min-height: 380px !important;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+	color: #94a3b8;
+	content: attr(data-placeholder);
+	float: left;
+	height: 0;
+	pointer-events: none;
+}
+
+/* Headings with Distinct Sizing & Weight */
+.tiptap h1 {
+	font-size: 1.875rem !important;
+	line-height: 2.25rem !important;
+	font-weight: 800 !important;
+	letter-spacing: -0.025em !important;
+	margin-top: 1.5rem !important;
+	margin-bottom: 0.75rem !important;
+	color: #0f172a !important;
+}
+.dark .tiptap h1 {
+	color: #f8fafc !important;
+}
+
+.tiptap h2 {
+	font-size: 1.5rem !important;
+	line-height: 2rem !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	margin-top: 1.25rem !important;
+	margin-bottom: 0.5rem !important;
+	color: #0f172a !important;
+}
+.dark .tiptap h2 {
+	color: #f8fafc !important;
+}
+
+.tiptap h3 {
+	font-size: 1.25rem !important;
+	line-height: 1.75rem !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.015em !important;
+	margin-top: 1rem !important;
+	margin-bottom: 0.5rem !important;
+	color: #0f172a !important;
+}
+.dark .tiptap h3 {
+	color: #f8fafc !important;
+}
+
+/* Paragraphs */
+.tiptap p {
+	margin-top: 0.22rem !important;
+	margin-bottom: 0.22rem !important;
+	line-height: 1.32 !important;
+}
+
+/* Inlines: Bold, Italic, Underline, Strike */
+.tiptap strong,
+.tiptap b {
+	font-weight: 700 !important;
+	color: inherit !important;
+}
+.tiptap em,
+.tiptap i {
+	font-style: italic !important;
+}
+.tiptap u {
+	text-decoration: underline !important;
+	text-underline-offset: 3px !important;
+}
+.tiptap s,
+.tiptap strike,
+.tiptap del {
+	text-decoration: line-through !important;
+	opacity: 0.75 !important;
+}
+
+/* Text Alignment */
+.tiptap [style*='text-align: center'] {
+	text-align: center !important;
+}
+.tiptap [style*='text-align: right'] {
+	text-align: right !important;
+}
+.tiptap [style*='text-align: justify'] {
+	text-align: justify !important;
+}
+.tiptap [style*='text-align: left'] {
+	text-align: left !important;
+}
+
+/* Links */
+.tiptap a {
+	color: #4f46e5 !important;
+	text-decoration: underline !important;
+	font-weight: 500 !important;
+	text-underline-offset: 2px !important;
+	cursor: pointer !important;
+}
+.dark .tiptap a {
+	color: #818cf8 !important;
+}
+.tiptap a:hover {
+	color: #4338ca !important;
+}
+.dark .tiptap a:hover {
+	color: #a5b4fc !important;
+}
+
+/* Highlight / Mark */
+.tiptap mark {
+	border-radius: 0.25rem !important;
+	padding: 0.125rem 0.25rem !important;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+.dark .tiptap mark[data-color] {
+	color: #0f172a !important;
+}
+
+/* Inline Code */
+.tiptap code:not(pre code) {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+	font-size: 0.85em !important;
+	font-weight: 600 !important;
+	padding: 0.15rem 0.375rem !important;
+	border-radius: 0.375rem !important;
+	background-color: #f1f5f9 !important;
+	color: #4f46e5 !important;
+}
+.dark .tiptap code:not(pre code) {
+	background-color: #1e293b !important;
+	color: #818cf8 !important;
+}
+
+/* Pre / Code Blocks */
+.tiptap pre {
+	background: #0f172a !important;
+	color: #f8fafc !important;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+	font-size: 0.875rem !important;
+	padding: 1rem 1.25rem !important;
+	border-radius: 0.75rem !important;
+	margin: 1rem 0 !important;
+	overflow-x: auto !important;
+	line-height: 1.6 !important;
+}
+
+/* Blockquote */
+.tiptap blockquote {
+	border-left: 4px solid #6366f1 !important;
+	background-color: rgba(99, 102, 241, 0.06) !important;
+	padding: 0.75rem 1.25rem !important;
+	border-radius: 0 0.75rem 0.75rem 0 !important;
+	font-style: italic !important;
+	margin: 1.25rem 0 !important;
+	color: #475569 !important;
+}
+.dark .tiptap blockquote {
+	background-color: rgba(99, 102, 241, 0.12) !important;
+	border-left-color: #818cf8 !important;
+	color: #cbd5e1 !important;
+}
+
+/* Horizontal Rule */
+.tiptap hr {
+	border: none !important;
+	border-top: 1px solid #e2e8f0 !important;
+	margin: 1.75rem 0 !important;
+}
+.dark .tiptap hr {
+	border-top-color: #334155 !important;
+}
+
+/* Standard Lists */
+.tiptap ul:not([data-type='taskList']) {
+	list-style-type: disc !important;
+	padding-left: 1.75rem !important;
+	margin: 0.75rem 0 !important;
+}
+.tiptap ol {
+	list-style-type: decimal !important;
+	padding-left: 1.75rem !important;
+	margin: 0.75rem 0 !important;
+}
+.tiptap li {
+	margin-top: 0.25rem !important;
+	margin-bottom: 0.25rem !important;
+	line-height: 1.6 !important;
+}
+.tiptap li p {
+	margin: 0 !important;
+	display: inline !important;
+}
+
+/* Task Lists */
+.tiptap ul[data-type='taskList'] {
+	list-style: none !important;
+	padding-left: 0.25rem !important;
+	margin: 0.75rem 0 !important;
+}
+.tiptap ul[data-type='taskList'] li {
+	display: flex !important;
+	align-items: flex-start !important;
+	gap: 0.5rem !important;
+	margin-bottom: 0.375rem !important;
+}
+.tiptap ul[data-type='taskList'] li > label {
+	flex: 0 0 auto !important;
+	user-select: none !important;
+	margin-top: 0.25rem !important;
+}
+.tiptap ul[data-type='taskList'] li > label input[type='checkbox'] {
+	border-radius: 0.25rem !important;
+	accent-color: #4f46e5 !important;
+	cursor: pointer !important;
+}
+.tiptap ul[data-type='taskList'] li > div {
+	flex: 1 1 auto !important;
+}
+
+/* Table Styling */
+.tiptap table {
+	border-collapse: collapse !important;
+	table-layout: auto !important;
+	width: 100% !important;
+	margin: 0.5rem 0 !important;
+	border: 1px solid #cbd5e1 !important;
+}
+.dark .tiptap table {
+	border-color: #334155 !important;
+}
+.tiptap table td,
+.tiptap table th {
+	min-width: 1.5rem !important;
+	border: 1px solid #cbd5e1 !important;
+	padding: 0.2rem 0.35rem !important;
+	vertical-align: top !important;
+	box-sizing: border-box !important;
+	position: relative !important;
+	font-size: 0.875rem !important;
+	overflow-wrap: break-word !important;
+}
+.dark .tiptap table td,
+.dark .tiptap table th {
+	border-color: #334155 !important;
+}
+.tiptap table th {
+	font-weight: 700 !important;
+	text-align: left !important;
+	background-color: #ecfdf5 !important;
+	color: #064e3b !important;
+	border-bottom: 2px solid #f59e0b !important;
+	-webkit-print-color-adjust: exact !important;
+	print-color-adjust: exact !important;
+}
+.dark .tiptap table th {
+	background-color: #064e3b !important;
+	color: #d1fae5 !important;
+	border-bottom-color: #f59e0b !important;
+}
+.tiptap table tbody tr:nth-child(even) td {
+	background-color: #f8fafc !important;
+	-webkit-print-color-adjust: exact !important;
+	print-color-adjust: exact !important;
+}
+.dark .tiptap table tbody tr:nth-child(even) td {
+	background-color: rgba(15, 23, 42, 0.45) !important;
+}
+.tiptap table .selectedCell:after {
+	z-index: 2 !important;
+	position: absolute !important;
+	content: '' !important;
+	left: 0 !important;
+	right: 0 !important;
+	top: 0 !important;
+	bottom: 0 !important;
+	background: rgba(99, 102, 241, 0.15) !important;
+	pointer-events: none !important;
+}
+.tiptap table .column-resize-handle {
+	position: absolute !important;
+	right: -2px !important;
+	top: 0 !important;
+	bottom: -2px !important;
+	width: 4px !important;
+	background-color: #6366f1 !important;
+	pointer-events: none !important;
+}
+
+/* YouTube Embed Container */
+.tiptap div[data-youtube-video] {
+	cursor: move;
+	margin: 1.5rem 0;
+	border-radius: 1rem;
+	overflow: hidden;
+	box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+.tiptap iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: 0.75rem;
+}
+
+/* Document Studio Image Layout & Wrapping Modes */
+.tiptap img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.5rem;
+	transition: outline 0.15s ease, box-shadow 0.15s ease;
+}
+.tiptap img:hover {
+	outline: 2px dashed #1a73e8;
+	outline-offset: 2px;
+}
+.tiptap img[data-layout="inline"],
+.tiptap img.image-layout-inline {
+	display: inline-block !important;
+	vertical-align: baseline !important;
+	margin: 0 6px !important;
+}
+.tiptap img[data-layout="wrap-left"],
+.tiptap img.image-layout-wrap-left {
+	float: left !important;
+	margin: 8px 16px 8px 0 !important;
+	clear: left;
+}
+.tiptap img[data-layout="wrap-right"],
+.tiptap img.image-layout-wrap-right {
+	float: right !important;
+	margin: 8px 0 8px 16px !important;
+	clear: right;
+}
+.tiptap img[data-layout="behind"],
+.tiptap img.image-layout-behind {
+	position: relative !important;
+	z-index: 0 !important;
+	opacity: 0.65 !important;
+	display: block !important;
+	margin: 1rem auto !important;
+}
+.tiptap img[data-layout="in-front"],
+.tiptap img.image-layout-in-front {
+	position: relative !important;
+	z-index: 20 !important;
+	display: block !important;
+	margin: 1rem auto !important;
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25) !important;
+}
+.tiptap img[data-layout="break"],
+.tiptap img.image-layout-break {
+	display: block !important;
+	clear: both !important;
+	margin: 1.5rem auto;
+}
+.tiptap .image-caption {
+	font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+	font-size: 0.75rem !important;
+	color: #64748b !important;
+	text-align: center !important;
+	font-style: italic !important;
+	margin-top: 0.35rem !important;
+	margin-bottom: 1.25rem !important;
+	user-select: none !important;
+}
+.dark .tiptap .image-caption {
+	color: #94a3b8 !important;
+}
+
+/* Callout Boxes */
+.tiptap .callout {
+	margin: 1.25rem 0;
+	padding: 1rem 1.25rem;
+	border-radius: 1rem;
+}
+.tiptap .callout p {
+	margin: 0.25rem 0;
+}
+
+/* HTML Code Editor Textarea */
+.html-editor-textarea {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	tab-size: 2;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+/* Document Studio Dedicated Canvas Scrollbar (Visible on Right Edge) */
+.docs-canvas-scroll {
+	scrollbar-gutter: stable;
+	scrollbar-width: thin;
+	scrollbar-color: #cbd5e1 #f1f5f9;
+}
+.dark .docs-canvas-scroll {
+	scrollbar-color: #475569 #0f172a;
+}
+.docs-canvas-scroll::-webkit-scrollbar {
+	width: 12px !important;
+	height: 12px !important;
+}
+.docs-canvas-scroll::-webkit-scrollbar-track {
+	background: #f1f5f9 !important;
+	border-left: 1px solid #e2e8f0;
+}
+.dark .docs-canvas-scroll::-webkit-scrollbar-track {
+	background: #0f172a !important;
+	border-left: 1px solid #1e293b;
+}
+.docs-canvas-scroll::-webkit-scrollbar-thumb {
+	background: #cbd5e1 !important;
+	border-radius: 9999px !important;
+	border: 3px solid #f1f5f9 !important;
+}
+.dark .docs-canvas-scroll::-webkit-scrollbar-thumb {
+	background: #475569 !important;
+	border: 3px solid #0f172a !important;
+}
+.docs-canvas-scroll::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8 !important;
+}
+.dark .docs-canvas-scroll::-webkit-scrollbar-thumb:hover {
+	background: #64748b !important;
+}
+
+/* ==========================================================================
+   High-Precision Print & PDF Optimization Rules (@media print)
+   ========================================================================== */
+@media print {
+	@page {
+		margin: 0;
+		size: auto;
+	}
+
+	/* Sembunyikan elemen UI peramban, ribbon, toolbar & drawers */
+	header,
+	footer,
+	aside,
+	nav,
+	.tiptap-format-painter-active,
+	.tiptap-image-floating-bar,
+	.tiptap-image-overlay,
+	.docs-ruler-container,
+	.popover-menu,
+	[data-menu-container],
+	.floating-pill-toolbar,
+	button {
+		display: none !important;
+	}
+
+	body,
+	html,
+	#app,
+	main {
+		background: #ffffff !important;
+		color: #000000 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		width: 100% !important;
+		min-height: auto !important;
+		overflow: visible !important;
+	}
+
+	/* Hilangkan shadow & batas buatan di lembar kertas */
+	.tiptap-paper-sheet {
+		box-shadow: none !important;
+		border: none !important;
+		margin: 0 auto !important;
+		background: #ffffff !important;
+	}
+
+	/* Pemisah halaman A4 riil */
+	.tiptap-page-break {
+		page-break-after: always !important;
+		break-after: page !important;
+		border: none !important;
+		height: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	/* Pertahankan tabel & format teks tanpa terpotong di tengah baris */
+	.tiptap table {
+		page-break-inside: auto;
+	}
+	.tiptap tr {
+		page-break-inside: avoid;
+		page-break-after: auto;
+	}
+	.tiptap thead {
+		display: table-header-group;
+	}
+
+	/* Watermark cetak */
+	.tiptap-watermark-overlay {
+		-webkit-print-color-adjust: exact !important;
+		print-color-adjust: exact !important;
+	}
+}
+
